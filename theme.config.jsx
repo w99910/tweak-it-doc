@@ -1,35 +1,47 @@
 import Image from 'next/image'
+import { useRouter } from 'next/router'
+import { useConfig } from 'nextra-theme-docs'
 import svg from './public/logo'
 
 export default {
     logo: <div className="flex items-center gap-x-2" dangerouslySetInnerHTML={{ __html: svg }} ></div>,
     logoLink: 'https://tweakit.today',
-    head: (
-        <>
-            <meta charset="UTF-8" />
-            <link rel="icon" type="image/svg+xml" href="/icon64.png" />
-            <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <title>Tweak It | Ultimate Web Styler Extension</title>
-            <meta name="theme-color" content="#3FE3C2" />
-            <meta name="description"
-                content="Ultimate Web Styler Extension | Personalize Every Website Effortlessly with This Powerful Tool" />
-            <link rel="canonical" href="https://tweakit.today" />
-            <meta name="keywords"
-                content="dark mode extension, web styler extension, Web Styler Extension, Transparent Background, Zen Browser Transparent, Change background color, Tweak Website, Web Customizer, Best Website Styler, Dark Zen browser extension, light mode, color scheme, Personalize website, Best Browser Extension, Change background color, change font size, adjust article width, adjust width in website, personalize website, change style, tweak it, tweak it extension" />
-            <meta name="application-name" content="TweakIt" />
-            <meta name="creator" content="Thomas Brillion" />
-            <meta property="og:title" content="Tweak It | Ultimate Web Styler Extension" />
-            <meta property="og:description"
-                content="Ultimate Web Styler Extension | Personalize Every Website Effortlessly with This Powerful Tool" />
-            <meta property="og:url" content="https://tweakit.today" />
-            <meta property="og:image" content="/icon128.png" />
-            <meta property="og:site_name" content="Tweak It" />
-            <meta property="og:type" content="website" />
-            <link rel="shortcut icon" href="/icon64.png" />
-            <link rel="icon" href="/icon64.png" />
-            <link rel="apple-touch-icon" href="/icon64.png" />
-        </>
-    ),
+    // Per-page <head>: each docs page gets its own title, description and
+    // canonical URL. (Previously every page declared tweakit.today as its
+    // canonical, which told Google the docs were duplicates of the homepage.)
+    head: function Head() {
+        const { asPath } = useRouter()
+        const { frontMatter, title: pageTitle } = useConfig()
+        const path = (asPath || '/').split(/[?#]/)[0]
+        const url = 'https://doc.tweakit.today' + path
+        const title = pageTitle && path !== '/'
+            ? `${pageTitle} – TweakIt Docs`
+            : 'TweakIt Docs – Restyle Any Website'
+        const description = frontMatter.description ||
+            'How to install and use TweakIt, the browser extension that changes the look of any website.'
+        return (
+            <>
+                <meta charSet="UTF-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                <title>{title}</title>
+                <meta name="theme-color" content="#3FE3C2" />
+                <meta name="description" content={description} />
+                <link rel="canonical" href={url} />
+                <meta name="application-name" content="TweakIt" />
+                <meta name="creator" content="Thomas Brillion" />
+                <meta property="og:title" content={title} />
+                <meta property="og:description" content={description} />
+                <meta property="og:url" content={url} />
+                <meta property="og:image" content="https://tweakit.today/og-image.png" />
+                <meta property="og:site_name" content="TweakIt" />
+                <meta property="og:type" content="article" />
+                <meta name="twitter:card" content="summary_large_image" />
+                <link rel="shortcut icon" href="/icon64.png" />
+                <link rel="icon" href="/icon64.png" />
+                <link rel="apple-touch-icon" href="/icon64.png" />
+            </>
+        )
+    },
     darkMode: true,
     color: {
         hue: 168,
