@@ -74,18 +74,18 @@ export default {
                     <div class="flex flex-col gap-y-4 sm:gap-y-8 px-6 sm:px-8">
                         <h2 class="text-primary text-lg">Product</h2>
                         <div class="flex flex-col gap-y-3 sm:gap-y-5">
-                            <a href="/#features" class="no-underline">Features</a>
-                            <a href="/#pricing" class="no-underline">Pricing</a>
-                            <a href="/documentation" class="no-underline">Documentation</a>
-                            <a href="/#why-us" class="no-underline">Why Us?</a>
+                            <a href="https://tweakit.today/#features" class="no-underline">Features</a>
+                            <a href="https://tweakit.today/#pricing" class="no-underline">Pricing</a>
+                            <a href="/" class="no-underline">Documentation</a>
+                            <a href="https://tweakit.today/#what-tweakit" class="no-underline">Why Us?</a>
                             <a href="https://www.linkedin.com/in/thomas-brillion/" class="no-underline">Creator</a>
                         </div>
                     </div>
                     <div class="flex flex-col gap-y-4 sm:gap-y-8 px-6 sm:px-8">
                         <h2 class="text-primary text-lg">Support</h2>
                         <div class="flex flex-col gap-y-3 sm:gap-y-5">
-                            <a href="/#frequently-asked-questions" class="no-underline">FAQs</a>
-                            <a href="mailto:support@tweakit.today" target="_blank" class="no-underline">Contact Us</a>
+                            <a href="https://tweakit.today/#frequently-asked-questions" class="no-underline">FAQs</a>
+                            <a href="mailto:support@tweakit.today" class="no-underline">Contact Us</a>
                         </div>
                     </div>
                     <div class="flex flex-col gap-y-4 sm:gap-y-8 px-6 sm:px-8">
