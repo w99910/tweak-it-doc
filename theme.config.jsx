@@ -96,7 +96,7 @@ export default {
                         </div>
                     </div>
                 </div>
-                <p class="mt-20">© 2025 Tweak It. All right reserved.</p>
+                <p class="mt-20">© {new Date().getFullYear()} TweakIt. All rights reserved.</p>
             </div>
         </footer>
     }
