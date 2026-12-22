@@ -1,6 +1,7 @@
 import { readdirSync, writeFileSync } from 'node:fs'
 import nextra from 'nextra'
 import { PHASE_PRODUCTION_BUILD } from 'next/constants.js'
+import { writeMarkdownPages } from './scripts/markdown-pages.mjs'
 
 const SITE = 'https://doc.tweakit.today'
 
@@ -27,6 +28,19 @@ function writeSitemap() {
     )
 }
 
+// Next.js has no hook for "the export is done", so write the markdown pages as
+// the build process exits. This stays here, not in the package.json script,
+// because Cloudflare runs `next build` directly.
+let markdownScheduled = false
+function writeMarkdownAfterBuild() {
+    // The build also loads this file in its worker processes, which have a parent to talk to.
+    if (markdownScheduled || process.send) return
+    markdownScheduled = true
+    process.on('exit', (code) => {
+        if (code === 0) writeMarkdownPages()
+    })
+}
+
 const nextConfig = {
     output: 'export',
     images: {
@@ -43,6 +57,9 @@ const withNextra = nextra({
 })
 
 export default function config(phase) {
-    if (phase === PHASE_PRODUCTION_BUILD) writeSitemap()
+    if (phase === PHASE_PRODUCTION_BUILD) {
+        writeSitemap()
+        writeMarkdownAfterBuild()
+    }
     return withNextra(nextConfig)
 }

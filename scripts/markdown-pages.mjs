@@ -1,6 +1,6 @@
 // Writes a markdown copy next to every built page (dist/themes.html gets
 // dist/themes.md). functions/_middleware.js serves it to clients that ask for
-// markdown. Runs at the end of `build`.
+// markdown. next.config.mjs runs this once the build has finished.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { join } from 'node:path'
@@ -63,12 +63,14 @@ function toMarkdown(html, pageUrl) {
   ].join('\n')
 }
 
-const pages = readdirSync(dist, { recursive: true }).filter(
-  (file) => file.endsWith('.html') && file !== '404.html',
-)
-for (const file of pages) {
-  const path = file.replaceAll('\\', '/').replace(/(^index)?\.html$/, '')
-  const html = readFileSync(join(dist, file), 'utf8')
-  writeFileSync(join(dist, file.replace(/\.html$/, '.md')), toMarkdown(html, `${SITE}/${path}`))
+export function writeMarkdownPages() {
+  const pages = readdirSync(dist, { recursive: true }).filter(
+    (file) => file.endsWith('.html') && file !== '404.html',
+  )
+  for (const file of pages) {
+    const path = file.replaceAll('\\', '/').replace(/(^index)?\.html$/, '')
+    const html = readFileSync(join(dist, file), 'utf8')
+    writeFileSync(join(dist, file.replace(/\.html$/, '.md')), toMarkdown(html, `${SITE}/${path}`))
+  }
+  console.log(`Wrote ${pages.length} markdown pages`)
 }
-console.log(`Wrote ${pages.length} markdown pages`)
