@@ -14,9 +14,11 @@ export default {
         const { frontMatter, title: pageTitle } = useConfig()
         const path = (asPath || '/').split(/[?#]/)[0]
         const url = 'https://doc.tweakit.today' + path
-        const title = pageTitle && path !== '/'
-            ? `${pageTitle} – TweakIt Docs`
-            : 'TweakIt Docs – Restyle Any Website'
+        // A page's "seoTitle" says what it helps with, for search results.
+        const name = frontMatter.seoTitle || pageTitle
+        const title = name
+            ? `${name} – TweakIt Docs`
+            : 'TweakIt Docs – Custom Themes for Any Website'
         const description = frontMatter.description ||
             'How to install and use TweakIt, the browser extension that changes the look of any website.'
         return (
@@ -66,15 +68,14 @@ export default {
         component: <footer class="bg-green-gradient py-[5vh] items-center w-full flex justify-center">
             <div class="w-full flex flex-col items-center px-4 sm:w-10/12 md:w-9/12 lg:w-8/12 2xl:w-7/12">
                 <img alt="logo" src="/logo.svg" style={{ 'border': 'none' }} />
-                <h2 class="text-text-gray italic mt-4 font-medium px-4 text-lg text-center">Ultimate Web Styler Extension -
-                    Your web,
-                    your
-                    style—redefined.</h2>
+                <p class="text-text-gray italic mt-4 font-medium px-4 text-lg text-center">Custom themes for any website.
+                    Your web, your style.</p>
                 <div class="flex sm:flex-row flex-col sm:gap-y-0 gap-y-12 w-full justify-center gap-x-24 mt-12">
                     <div class="flex flex-col gap-y-4 sm:gap-y-8 px-6 sm:px-8">
                         <h2 class="text-primary text-lg">Product</h2>
                         <div class="flex flex-col gap-y-3 sm:gap-y-5">
                             <a href="https://tweakit.today/#features" class="no-underline">Features</a>
+                            <a href="https://tweakit.today/themes" class="no-underline">Themes</a>
                             <a href="https://tweakit.today/#pricing" class="no-underline">Pricing</a>
                             <a href="/" class="no-underline">Documentation</a>
                             <a href="https://tweakit.today/#what-tweakit" class="no-underline">Why Us?</a>

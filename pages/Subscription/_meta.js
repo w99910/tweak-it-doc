@@ -1,5 +1,5 @@
 export default {
-    "subscribe": "Subscribe",
+    "subscribe": "Lifetime plan",
     "sync": "",
     "manage": "",
     "change_email": ""

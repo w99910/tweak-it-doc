@@ -1,28 +1,27 @@
 ---
 title: "Background Image"
 description: "Put your own image or CSS gradient behind any website, including a transparent YouTube background."
+seoTitle: "Put your own background image on any website"
 ---
 
 import { Callout, Tabs, Tab, Steps } from "nextra/components";
 
 # Background Image
 
-Technically,when you set a background image, the extension will create a element under the layer and set [`background`](https://developer.mozilla.org/en-US/docs/Web/CSS/background) property to the element. I was going to prompt only the url of the image but it could be limited such as you can't set multiple images or gradient background. So I decided to use [`background`](https://developer.mozilla.org/en-US/docs/Web/CSS/background) property value instead.
-Example usages will be as follows:
+TweakIt paints your picture or gradient behind the whole page and makes the page's own backgrounds see-through, so it shows everywhere.
+The field takes the address of an image, or any value of the CSS [`background`](https://developer.mozilla.org/en-US/docs/Web/CSS/background) property, so you can also use gradients or several images.
+Examples are as follows:
 
 ### Setting Single Background Image
 
 - Find the image you want to set as background. ( Don't forget to choose high resolution images for better quality. )
 - Right click on the image and select `Copy Image Address`.
-- Copy the code below and paste the image address to the `image_address` value inside `url`.
+- Paste the address into the Background Image field. TweakIt scales it to cover the window.
+
+To control how it is placed, use a full value instead:
 
 ```CSS
-url("image_address") no-repeat center center / cover;
-```
-
-Example: 
-```CSS
-url("https://example.com/image.jpg") no-repeat center center / cover;
+url("https://example.com/image.jpg") no-repeat center center / cover
 ```
 
 ### Setting Multiple Background Image
