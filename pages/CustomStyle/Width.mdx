@@ -1,18 +1,21 @@
 ---
 title: "Width"
-description: "Change the content width of any website, for example to make articles narrower."
+description: "Make the column of text on any website narrower or wider, for example to make articles easier to read."
+seoTitle: "Change the width of a website’s text column"
 ---
 
 import { Callout, Tabs, Tab, Steps } from "nextra/components";
 
 # Width
 
-This feature is used to change the website layout width. This feature is initially intended to change Medium article width since the width is relatively small on bigger screen.
-As far as I know, it works on some websites such as Medium and Amazon.com
+Width sets how wide the column of text on a page is, as a percentage of the window. 50 means half the window.
+Menus, sidebars and small boxes keep their own size.
 
-<Callout type="warning">
-  This feature could break website layout. 
-</Callout>
+- A value smaller than the page's column makes articles narrower, which keeps lines short and easy to follow.
+- A larger value widens the column, where the site's layout leaves room for it.
+- Pages without a single column of text, such as feeds of cards or apps, are left as they are.
+
+The free **Tight Reader** preset uses 50% and only ever narrows a page.
 
 <Callout type="info">
   In order to reset the width, leave the input box as blank.
